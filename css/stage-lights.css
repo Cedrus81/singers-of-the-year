@@ -13,7 +13,7 @@ body::after {
     height: 140vh;
     pointer-events: none;
     transform-origin: 50% 0;
-    filter: blur(16px);
+    filter: blur(10px);
 }
 
 /* Amber beam from the start (right) corner */
@@ -21,12 +21,12 @@ body::before {
     inset-inline-start: -28vmax;
     background: conic-gradient(from 168deg at 50% 0%,
             transparent 0deg,
-            rgba(255, 186, 90, 0.2) 12deg,
+            rgba(255, 186, 90, 0.34) 12deg,
             transparent 24deg);
     animation:
         beam-on 1.6s ease-out both,
-        sway-start 15s ease-in-out 1.6s infinite alternate;
-    transform: rotate(18deg);
+        sway-start 8s ease-in-out 1.6s infinite alternate;
+    transform: rotate(12deg);
 }
 
 /* Magenta beam from the end (left) corner */
@@ -34,12 +34,12 @@ body::after {
     inset-inline-end: -28vmax;
     background: conic-gradient(from 168deg at 50% 0%,
             transparent 0deg,
-            rgba(255, 90, 168, 0.16) 12deg,
+            rgba(255, 90, 168, 0.3) 12deg,
             transparent 24deg);
     animation:
         beam-on 1.6s ease-out 0.25s both,
-        sway-end 18s ease-in-out 1.85s infinite alternate;
-    transform: rotate(-18deg);
+        sway-end 10s ease-in-out 1.85s infinite alternate;
+    transform: rotate(-12deg);
 }
 
 @keyframes beam-on {
@@ -48,13 +48,13 @@ body::after {
 }
 
 @keyframes sway-start {
-    from { transform: rotate(18deg); }
-    to   { transform: rotate(34deg); }
+    from { transform: rotate(12deg); }
+    to   { transform: rotate(40deg); }
 }
 
 @keyframes sway-end {
-    from { transform: rotate(-18deg); }
-    to   { transform: rotate(-34deg); }
+    from { transform: rotate(-12deg); }
+    to   { transform: rotate(-40deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
