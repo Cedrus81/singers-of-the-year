@@ -1,0 +1,72 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    text-align: center;
+    margin: 24px;
+}
+
+button {
+    padding: 8px 12px;
+    margin: 4px;
+    cursor: pointer;
+}
+
+#singer-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    align-items: start;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+article {
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+article p {
+    --visible-lines: 8;
+    text-align: start;
+    line-height: 1.5;
+    height: calc(var(--visible-lines) * 1.5em);
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--visible-lines);
+    line-clamp: var(--visible-lines);
+    transition: height 300ms ease;
+}
+
+article.expanded p {
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+}
+
+/* A near-zero duration keeps transitionend firing, which the collapse logic relies on. */
+@media (prefers-reduced-motion: reduce) {
+    article p {
+        transition-duration: 0.01ms;
+    }
+}
+
+/* Hidden with visibility so every card reserves the same space for it. */
+.read-more-button {
+    align-self: center;
+    visibility: hidden;
+    margin-block-end: 1rem;
+}
+
+article.has-long-description .read-more-button {
+    visibility: visible;
+}
+
+article img {
+    margin-top: auto;
+    align-self: center;
+    object-fit: cover;
+    object-position: top;
+}

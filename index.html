@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ארז שיר ונועה</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Karantina:wght@700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/singers-data.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <h1>זמרי וזמרות השנה</h1>
+
+    <div class="filter-buttons">
+        <button type="button" id="show-all">כל הזמרים</button>
+        <button type="button" id="show-female">זמרות</button>
+        <button type="button" id="show-male">זמרים</button>
+        <button type="button" id="show-under-30">מתחת לגיל 30</button>
+        <button type="button" id="show-female-over-30">זמרות מעל גיל 30</button>
+        <button type="button" id="show-male-over-30">זמרים מעל גיל 30</button>
+    </div>
+
+    <p id="result-count" aria-live="polite"></p>
+
+    <section id="singer-cards"></section>
+</body>
+</html>

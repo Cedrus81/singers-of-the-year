@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Design tokens
+   ========================================================================== */
+:root {
+    /* Stage (page background) */
+    --stage-top: #2b1652;
+    --stage: #1b1035;
+    --stage-floor: #0f0a24;
+    --on-stage: #f4efff;          /* main text on the dark stage */
+    --on-stage-muted: #c6bbe8;    /* secondary text on the dark stage (AA on --stage) */
+
+    /* Backstage pass (cards) */
+    --paper: #f6f3fb;             /* laminated card */
+    --ink: #1d1531;               /* headings and button text on the card */
+    --ink-soft: #3d3457;          /* description text on the card */
+    --ink-muted: #5c5378;         /* birth-year line on the card */
+    --stub: #24173f;              /* dark photo stub at the bottom of the card */
+
+    /* Lighting gels: the accent colours */
+    --gel-amber: #ffb547;
+    --gel-amber-glow: rgba(255, 181, 71, 0.45);
+    --gel-magenta: #ff5aa8;
+    --gel-magenta-glow: rgba(255, 90, 168, 0.45);
+
+    /* Keyboard focus rings */
+    --focus-on-dark: #5fe0ee;
+    --focus-on-light: #6a1fc7;
+
+    /* Type */
+    --font-display: 'Karantina', 'Secular One', 'Arial Narrow', sans-serif;
+    --font-body: 'Assistant', 'Rubik', Arial, sans-serif;
+    --line: 1.6;                  /* body line height, also used by the 8-line clamp */
+
+    /* Spacing scale */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4.5rem;
+
+    /* Pass geometry */
+    --pass-pad: 1.25rem;          /* side padding of a card */
+    --band-height: 40px;          /* coloured strip with the lanyard slot */
+    --stub-pad: 22px;             /* space above and below the photo */
+    --stub-height: calc(200px + 2 * var(--stub-pad));
+    --notch: 11px;                /* half-circle cut-outs at the tear line */
+    --radius-pass: 18px;
+    --radius-photo: 14px;
+    --radius-pill: 999px;
+}

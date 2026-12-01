@@ -1,0 +1,40 @@
+/* ==========================================================================
+   Base and page background
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    color-scheme: dark;
+    /* A warm haze above the stage fading into a dark floor */
+    background:
+        radial-gradient(120% 55% at 50% -12%, #51278a 0%, transparent 62%),
+        linear-gradient(180deg, var(--stage-top) 0%, var(--stage) 45%, var(--stage-floor) 100%);
+    background-attachment: fixed;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: var(--space-7) var(--space-4) var(--space-8);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    color: var(--on-stage);
+    text-align: center;
+    overflow-x: clip;             /* the tilted light beams must never cause sideways scroll */
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+@media (max-width: 599px) {
+    body {
+        padding-top: var(--space-6);
+    }
+}

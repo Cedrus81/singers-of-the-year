@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Stage lights (decorative background beams)
+   Two cones of light hang from the top corners and sway slowly.
+   They sit behind all content (z-index: -1) and ignore the mouse.
+   ========================================================================== */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    top: -15vh;
+    z-index: -1;
+    width: 70vmax;
+    height: 140vh;
+    pointer-events: none;
+    transform-origin: 50% 0;
+    filter: blur(16px);
+}
+
+/* Amber beam from the start (right) corner */
+body::before {
+    inset-inline-start: -28vmax;
+    background: conic-gradient(from 168deg at 50% 0%,
+            transparent 0deg,
+            rgba(255, 186, 90, 0.2) 12deg,
+            transparent 24deg);
+    animation:
+        beam-on 1.6s ease-out both,
+        sway-start 15s ease-in-out 1.6s infinite alternate;
+    transform: rotate(18deg);
+}
+
+/* Magenta beam from the end (left) corner */
+body::after {
+    inset-inline-end: -28vmax;
+    background: conic-gradient(from 168deg at 50% 0%,
+            transparent 0deg,
+            rgba(255, 90, 168, 0.16) 12deg,
+            transparent 24deg);
+    animation:
+        beam-on 1.6s ease-out 0.25s both,
+        sway-end 18s ease-in-out 1.85s infinite alternate;
+    transform: rotate(-18deg);
+}
+
+@keyframes beam-on {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes sway-start {
+    from { transform: rotate(18deg); }
+    to   { transform: rotate(34deg); }
+}
+
+@keyframes sway-end {
+    from { transform: rotate(-18deg); }
+    to   { transform: rotate(-34deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after {
+        animation: none;
+    }
+}

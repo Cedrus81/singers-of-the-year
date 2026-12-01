@@ -1,0 +1,186 @@
+/* ==========================================================================
+   Card grid
+   auto-fit + a capped column width keeps 2 or 3 results centred
+   instead of hugging one side.
+   ========================================================================== */
+#singer-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 280px));
+    justify-content: center;
+    align-items: start;           /* only the expanded card grows */
+    gap: var(--space-6) var(--space-5);
+    max-width: 1200px;
+    margin: var(--space-6) auto 0;
+}
+
+/* Small screens: one full-width column of passes */
+@media (max-width: 599px) {
+    #singer-cards {
+        grid-template-columns: minmax(0, 400px);
+    }
+}
+
+
+/* ==========================================================================
+   Backstage pass card
+   Layers (top to bottom of the list = front to back):
+   - striped coloured band with the lanyard slot
+   - a soft spotlight glow behind the photo
+   - light laminated paper on top, dark photo stub at the bottom
+   ========================================================================== */
+#singer-cards article {
+    /* Accent colour for this pass; overridden per gender below */
+    --gel: var(--gel-amber);
+    --gel-glow: var(--gel-amber-glow);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: calc(var(--band-height) + var(--space-4)) var(--pass-pad) var(--stub-pad);
+    border-radius: var(--radius-pass);
+    color: var(--ink);
+    text-align: start;
+    background:
+        repeating-linear-gradient(-45deg,
+            rgba(0, 0, 0, 0.12) 0 10px,
+            transparent 10px 20px) top / 100% var(--band-height) no-repeat,
+        linear-gradient(var(--gel), var(--gel)) top / 100% var(--band-height) no-repeat,
+        radial-gradient(70% 65% at 50% 100%, var(--gel-glow), transparent 72%) bottom / 100% var(--stub-height) no-repeat,
+        linear-gradient(to top, var(--stub) var(--stub-height), var(--paper) var(--stub-height));
+
+    /* The pass swings from its lanyard slot */
+    transform-origin: 50% calc(var(--band-height) / 2);
+    transition: transform 300ms ease;
+}
+
+/* Perforated tear line between the text and the photo stub */
+#singer-cards article::after {
+    content: "";
+    position: absolute;
+    inset-inline: calc(var(--notch) + 8px);
+    bottom: calc(var(--stub-height) - 8px);
+    border-top: 2px dashed rgba(246, 243, 251, 0.35);
+    pointer-events: none;
+}
+
+/* Cut-outs: a slot for the lanyard and two notches at the tear line.
+   Browsers without mask-composite simply show a pass without cut-outs. */
+@supports (mask-composite: intersect) or (-webkit-mask-composite: source-in) {
+    #singer-cards article {
+        --tear-y: calc(100% - var(--stub-height));
+        -webkit-mask:
+            radial-gradient(circle var(--notch) at 0 var(--tear-y), transparent 96%, #000 100%),
+            radial-gradient(circle var(--notch) at 100% var(--tear-y), transparent 96%, #000 100%),
+            radial-gradient(16px 5px at 50% calc(var(--band-height) / 2), transparent 94%, #000 100%);
+        -webkit-mask-composite: source-in;
+        mask:
+            radial-gradient(circle var(--notch) at 0 var(--tear-y), transparent 96%, #000 100%),
+            radial-gradient(circle var(--notch) at 100% var(--tear-y), transparent 96%, #000 100%),
+            radial-gradient(16px 5px at 50% calc(var(--band-height) / 2), transparent 94%, #000 100%);
+        mask-composite: intersect;
+    }
+}
+
+/* An open card gets an inner ring in its accent colour */
+#singer-cards article.expanded {
+    box-shadow: inset 0 0 0 3px var(--gel);
+}
+
+
+/* ==========================================================================
+   Name and birth-year line
+   ========================================================================== */
+article h2 {
+    margin: 0 0 var(--space-3);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 2.5rem;
+    line-height: 1;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--ink);
+}
+
+/* Birth year and age: <span class="singer-meta"> after the h2 */
+.singer-meta {
+    display: block;
+    margin: calc(-1 * var(--space-2)) 0 var(--space-3);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--ink-muted);
+}
+
+
+/* ==========================================================================
+   Gender colours (main.js adds .singer-female / .singer-male to each article)
+   ========================================================================== */
+#singer-cards article.singer-female {
+    --gel: var(--gel-magenta);
+    --gel-glow: var(--gel-magenta-glow);
+}
+
+#singer-cards article.singer-male {
+    --gel: var(--gel-amber);
+    --gel-glow: var(--gel-amber-glow);
+}
+
+
+/* ==========================================================================
+   Card entrance and hover
+   The section's cards are replaced on every filter click, so this entrance
+   replays automatically: each pass drops in and swings on its lanyard,
+   one after another.
+   ========================================================================== */
+#singer-cards article {
+    animation: hang-in 750ms cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+#singer-cards article:nth-child(2) { --i: 1; }
+#singer-cards article:nth-child(3) { --i: 2; }
+#singer-cards article:nth-child(4) { --i: 3; }
+#singer-cards article:nth-child(5) { --i: 4; }
+#singer-cards article:nth-child(6) { --i: 5; }
+#singer-cards article:nth-child(7) { --i: 6; }
+#singer-cards article:nth-child(8) { --i: 7; }
+
+@media (hover: hover) {
+    #singer-cards article:hover {
+        transform: translateY(-4px) rotate(-1.5deg);
+    }
+
+    /* A tall open card only lifts; tilting it would swing the photo too far */
+    #singer-cards article.expanded:hover {
+        transform: translateY(-4px);
+    }
+}
+
+@keyframes hang-in {
+    0% {
+        opacity: 0;
+        transform: translateY(-48px) rotate(-7deg);
+    }
+    55% {
+        opacity: 1;
+        transform: translateY(4px) rotate(2.5deg);
+    }
+    80% {
+        transform: translateY(0) rotate(-1deg);
+    }
+    100% {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #singer-cards article {
+        animation: none;
+    }
+
+    #singer-cards article,
+    #singer-cards article:hover {
+        transform: none;
+        transition-duration: 0.01ms;
+    }
+}

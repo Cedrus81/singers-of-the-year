@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Description and "read more" (functional mechanics — keep intact)
+   - Every card shows the same number of lines, so all cards match in height.
+   - JS sets an inline pixel height to expand; the height transition below
+     animates it, and the collapse logic waits for its transitionend.
+   ========================================================================== */
+article p {
+    --visible-lines: 8;
+    margin: 0;
+    font-size: 1rem;
+    color: var(--ink-soft);
+    text-align: start;
+    line-height: var(--line);
+    height: calc(var(--visible-lines) * var(--line) * 1em);
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--visible-lines);
+    line-clamp: var(--visible-lines);
+    transition: height 300ms ease;
+}
+
+article.expanded p {
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+}
+
+/* Hidden with visibility so every card reserves the same space for it.
+   The bottom margin keeps the button clear of the tear line. */
+.read-more-button {
+    align-self: center;
+    visibility: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 40px;
+    margin-block: var(--space-4) calc(var(--stub-pad) * 2);
+    padding: 0.4rem 1.1rem;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 700;
+    transition: background-color 200ms ease, color 200ms ease;
+}
+
+article.has-long-description .read-more-button {
+    visibility: visible;
+}
+
+/* Chevron that flips when the card opens.
+   Physical borders on purpose: the arrow points down in either direction. */
+.read-more-button::after {
+    content: "";
+    width: 0.45em;
+    height: 0.45em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-20%) rotate(45deg);
+    transition: transform 300ms ease;
+}
+
+.read-more-button[aria-expanded="true"]::after {
+    transform: translateY(20%) rotate(225deg);
+}
+
+.read-more-button:hover {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.read-more-button:focus-visible {
+    outline: 3px solid var(--focus-on-light);
+    outline-offset: 3px;
+}
+
+/* Functional transitions become near-instant; 0.01ms (not none) keeps
+   transitionend firing, which the collapse logic relies on. */
+@media (prefers-reduced-motion: reduce) {
+    article p,
+    .read-more-button,
+    .read-more-button::after {
+        transition-duration: 0.01ms;
+    }
+}

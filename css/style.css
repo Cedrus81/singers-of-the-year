@@ -1,0 +1,19 @@
+/* ==========================================================================
+   זמרי וזמרות השנה — "Backstage Pass"
+   --------------------------------------------------------------------------
+   Concept: the page is a concert stage at night. Two stage lights sway over
+   the hall, the title lights up like a marquee, and every singer is a
+   backstage pass that drops in on its lanyard whenever a filter is chosen.
+
+   Each part owns its own small-screen and reduced-motion rules.
+   The import order is the cascade order.
+   ========================================================================== */
+
+@import url("tokens.css");        /* colours, type, spacing, card geometry */
+@import url("base.css");          /* reset, page background, body */
+@import url("stage-lights.css");  /* decorative swaying light beams */
+@import url("title.css");         /* the marquee h1 */
+@import url("filters.css");       /* filter buttons and result count */
+@import url("cards.css");         /* grid, backstage pass, name, gender colours, entrance */
+@import url("read-more.css");     /* description clamp and expand/collapse mechanics */
+@import url("photo.css");         /* the 200×200 photo in the card's stub */

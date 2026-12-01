@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Photo stub
+   The photo stays exactly 200×200. Photos are slightly desaturated so the
+   very mixed Wikimedia shots read as one set; colour returns on hover,
+   keyboard focus inside the card, or when the card is open.
+   ========================================================================== */
+article img {
+    display: block;
+    width: 200px;
+    height: 200px;
+    margin-top: auto;
+    align-self: center;
+    object-fit: cover;
+    object-position: top;
+    border-radius: var(--radius-photo);
+    background: #33245a;          /* shown while a photo is loading */
+    box-shadow:
+        0 0 0 3px var(--stub),
+        0 0 0 5px var(--gel),
+        0 14px 30px rgba(0, 0, 0, 0.45),
+        0 0 34px var(--gel-glow);
+    filter: saturate(0.4) contrast(1.05);
+    transition: filter 400ms ease, box-shadow 400ms ease;
+}
+
+article:focus-within img,
+article.expanded img {
+    filter: none;
+}
+
+/* Touch screens have no hover, so show full colour there */
+@media (hover: none) {
+    article img {
+        filter: none;
+    }
+}
+
+@media (hover: hover) {
+    #singer-cards article:hover img {
+        filter: none;
+        box-shadow:
+            0 0 0 3px var(--stub),
+            0 0 0 5px var(--gel),
+            0 14px 30px rgba(0, 0, 0, 0.45),
+            0 0 56px var(--gel-glow);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    article img {
+        transition-duration: 0.01ms;
+    }
+}
