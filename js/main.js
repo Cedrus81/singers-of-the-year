@@ -18,6 +18,11 @@
  * @returns {boolean}
  */
 
+
+/* ==========================================================================
+   Constants
+   ========================================================================== */
+
 const CARD_IMAGE_SIZE = 200;
 const AGE_THRESHOLD = 30;
 
@@ -30,14 +35,40 @@ const BIRTH_LINE_WORDS = {
     male: { born: 'נולד', age: 'בן' },
 };
 
+
+/* ==========================================================================
+   Helpers
+   ========================================================================== */
+
 /**
  * Strips Wikipedia-style footnote markers such as "[1]" or "[12]".
  * @param {string} text
  * @returns {string}
  */
-function removeFootnoteMarkers(text) {
-    return text.replace(/\[\d+\]/g, '');
-}
+const removeFootnoteMarkers = (text) => text.replace(/\[\d+\]/g, '');
+
+/**
+ * Age by calendar year only (current year minus birth year), ignoring the birthday.
+ * @param {number} birthYear
+ * @param {number} [currentYear] - Defaults to this year.
+ * @returns {number}
+ */
+const calculateAge = (birthYear, currentYear = new Date().getFullYear()) => currentYear - birthYear;
+
+/**
+ * @param {Singer} singer
+ * @param {'female' | 'male'} gender
+ * @returns {boolean}
+ */
+const hasGender = (singer, gender) => singer.gender === gender;
+
+/** @type {SingerFilter} Under 30 means younger than 30; 30 itself counts as over 30. */
+const isUnder30 = (singer) => calculateAge(singer.year) < AGE_THRESHOLD;
+
+
+/* ==========================================================================
+   Cards
+   ========================================================================== */
 
 /**
  * Expands or collapses a card's description with a height animation.
@@ -129,25 +160,10 @@ function renderSingerCards(singersToShow) {
     markLongDescriptions();
 }
 
-/**
- * Age by calendar year only (current year minus birth year), ignoring the birthday.
- * @param {number} birthYear
- * @param {number} [currentYear] - Defaults to this year.
- * @returns {number}
- */
-function calculateAge(birthYear, currentYear = new Date().getFullYear()) {
-    return currentYear - birthYear;
-}
 
-/**
- * @param {Singer} singer
- * @param {'female' | 'male'} gender
- * @returns {boolean}
- */
-const hasGender = (singer, gender) => singer.gender === gender;
-
-/** @type {SingerFilter} Under 30 means younger than 30; 30 itself counts as over 30. */
-const isUnder30 = (singer) => calculateAge(singer.year) < AGE_THRESHOLD;
+/* ==========================================================================
+   Filters
+   ========================================================================== */
 
 /**
  * Each filter button's id mapped to the filter it applies.
@@ -175,6 +191,12 @@ function showActiveFilter(activeButtonId, resultCount) {
     document.getElementById('result-count').textContent = `${label} (${resultCount})`;
 }
 
+
+/* ==========================================================================
+   Startup
+   ========================================================================== */
+
+// attach a listener to every filter button
 for (const [buttonId, matchesFilter] of Object.entries(singerFiltersByButtonId)) {
     document.getElementById(buttonId).addEventListener('click', () => {
         const matchingSingers = singers.filter(matchesFilter);

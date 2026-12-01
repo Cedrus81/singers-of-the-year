@@ -2,7 +2,8 @@
    Photo stub
    The photo stays exactly 200×200. Photos are slightly desaturated so the
    very mixed Wikimedia shots read as one set; colour returns on hover,
-   keyboard focus inside the card, or when the card is open.
+   keyboard focus inside the card (:focus-visible, so a mouse click on
+   "read more" doesn't keep it lit), or when the card is open.
    ========================================================================== */
 article img {
     display: block;
@@ -23,7 +24,7 @@ article img {
     transition: filter 400ms ease, box-shadow 400ms ease;
 }
 
-article:focus-within img,
+article:has(:focus-visible) img,
 article.expanded img {
     filter: none;
 }
